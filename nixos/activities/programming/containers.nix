@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   virtualisation.docker = {
     enable = true;
@@ -9,4 +9,8 @@
   # require root to start the service. After that I can run docker commands
   # rootless.
   users.users.maddy.extraGroups = [ "docker" ];
+
+  environment.systemPackages = [ 
+    (pkgs.writeShellScriptBin "gocker" "exec -a $0 ${pkgs.docker}/bin/docker $@")
+  ];
 }
