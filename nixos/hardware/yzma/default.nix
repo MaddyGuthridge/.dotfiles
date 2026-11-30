@@ -10,6 +10,7 @@
   imports = [
     inputs.nixos-hardware.nixosModules.dell-xps-15-9500-nvidia
     ./hardware-configuration.nix
+    ../../base.nix
     # Desktop environments
     ../../environments/gnome.nix
     ../../environments/cosmic.nix
