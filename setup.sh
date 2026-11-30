@@ -12,6 +12,8 @@ usage () {
     echo "* Linking that system to 'current' in the systems directory."
     echo "* Using 'stow' to symlink everything as required."
     echo
+
+    exit 1
 }
 
 stow-it () {
