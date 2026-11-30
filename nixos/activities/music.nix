@@ -1,10 +1,7 @@
-{ config, pkgs, ... }:
-let 
-  septabee = builtins.getFlake "github:Ap6661/septabee-flake";
-in
+{ inputs, pkgs, ... }:
 {
   imports = [
-    septabee.nixosModules.default
+    inputs.septabee.nixosModules.default
   ];
 
   # Septabee DAW

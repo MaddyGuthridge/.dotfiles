@@ -1,33 +1,30 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
+# Base configuration.
+# Provides critical default settings.
 
 {
   config,
   pkgs,
   lib,
+  inputs,
   ...
 }:
 {
-  imports = [
-    # Include the results of the hardware scan.
-    ./hardware-configuration.nix
-    # Include additional hardware settings
-    ./hardware
-    # Include environment configuration
-    ./environments
-    # Include activities
-    ./activities
-    # Mitigate dirtyfrag vulnerability
-    ./dirtyfrag.nix
-  ];
-
   nixpkgs.config = {
+    allowUnfree = true; # Any existing config you have stays here
     packageOverrides = pkgs: {
-      unstable = import <nixos-unstable> {
+      unstable = import inputs.nixpkgs-unstable {
+        system = pkgs.stdenv.hostPlatform.system;
+        config = config.nixpkgs.config;
+      };
+      # You can add 25.11 the exact same way:
+      legacy2511 = import inputs.nixpkgs-2511 {
+        system = pkgs.stdenv.hostPlatform.system;
         config = config.nixpkgs.config;
       };
     };
+    permittedInsecurePackages = [
+      # Occasionally I need to pin old packages or they break
+    ];
   };
 
   nix.settings.experimental-features = [
@@ -140,30 +137,11 @@
     ];
   };
 
-  fonts = {
-    enableDefaultPackages = true;
-    fontDir.enable = true;
-    packages = with pkgs; [
-      comic-neue
-      comic-mono
-      hack-font
-      liberation_ttf
-      raleway
-      roboto
-      helvetica-neue-lt-std
-    ];
-  };
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-
-  nixpkgs.config.permittedInsecurePackages = [
-    # Occasionally I need to pin old packages or they break
-  ];
-
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
+    # Stow is required to configure dotfiles
+    stow
     #  vim # Do not forget to add an editor to edit configuration.nix!
     # The Nano editor is also installed by default.
     wget
@@ -174,10 +152,8 @@
     jq
     tree
     ripgrep
-    wineWow64Packages.stableFull
     fastfetch
     hyfetch
-    gnome-power-manager
     trash-cli
     # Debugging tools
     dig
@@ -189,10 +165,6 @@
     # Just editor to build the system
     just
     just-lsp
-    # GNU Stow
-    stow
-    # VPN
-    proton-vpn
   ];
 
   # Make AppImages runnable
@@ -224,6 +196,7 @@
     enable = true;
     clean.enable = true;
     clean.extraArgs = "--keep-since 7d --keep 10";
+    flake = "/home/maddy/.dotfiles/nixos";
   };
 
   # GnuPG Agent
