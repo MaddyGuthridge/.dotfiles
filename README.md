@@ -21,9 +21,9 @@ These are configured using GNU stow.
 
 ```sh
 # Global configurations
-stow -t ~ globals
+stow --no-folding -t ~ globals
 # System-specific configurations
-stow -d systems -t ~ $(hostname)
+stow --no-folding -d systems -t ~ $(hostname)
 ```
 
 ## Updating and rebuilding NixOS
