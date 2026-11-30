@@ -6,53 +6,70 @@ Become Maddy by stealing her dotfiles.
 
 ### NixOS
 
-1. `git clone` the repo to your `$HOME` directory
-2. `just rebuild`
-3. `mise x cargo:tuckr -- tuckr set --only-files global $(hostname)`
-   to set up all dotfiles.
+For a first installation:
 
-### Other systems
+```sh
+# Replace 'yzma' with the desired system name
+sudo nixos-rebuild boot --flake ~/.dotfiles/nixos#yzma
+```
 
-1. `git clone` the repo to your `$HOME` directory
-2. Install [`mise`](https://mise.jdx.dev/), which will allow you to install all
-   other required tools.
-3. `mise x cargo:tuckr -- tuckr set --only-files global $(hostname)`
-   to set up all dotfiles.
+You can then reboot into the newly-built system.
 
-Once this is done, you can use `tuckr add global $(hostname)` to update dotfiles. (actually don't do this Tuckr is broken currently).
+### Configurations
 
-| Target   | Purpose         |
-| -------- | --------------- |
-| `global` | Global settings |
-| `yzma`   | Laptop          |
-| `ursula` | Server          |
-| `cse`    | CSE servers     |
+These are configured using GNU stow.
 
-## Development setup
+```sh
+# Global configurations
+stow -t ~ globals
+# System-specific configurations
+stow -d systems -t ~ $(hostname)
+```
 
-I manage most tooling using [`mise`](https://mise.jdx.dev/). After setting up
-configurations, it should be trivial to install Mise and run `mise install` to download and install all the tools I use.
+## Updating and rebuilding NixOS
 
-## Dotfile management
+I generally use `nh`. After a first install, you can use the following commands:
 
-I manage my dotfiles using [`tuckr`](https://github.com/RaphGL/Tuckr). After
-the bootstrapping process (which uses `mise` to execute `tuckr` without
-installing it), `tuckr` should be added just by running `mise install`. From
-there, you can refer to its documentation to make any changes you desire.
+```sh
+# Build and stage changes for next reboot
+nh os boot -t
+# Update and stage changes for next reboot
+nh os boot -tu
+# Build and switch to new system (may crash for large changes)
+nh os switch -t
+```
+
+Update Mise packages:
+
+```sh
+MISE_GITHUB_TOKEN=$(gh auth token) mise upgrade
+```
+
+## Other nice-to-knows
+
+```sh
+# Repair the nix store if it gets corrupted
+sudo nix-store --verify --check-contents --repair
+# Rollback to previous generation
+nh os rollback
+```
 
 ## What's what
 
-* [`shell`](./shell): Shell configurations
+* [`globals`](./globals): Global dotfiles.
 
-* [`Docs`](./Docs): Documentation and setup instructions for various things.
-
-* [`Configs`](./Configs): Configuration files, organised by install target.
-
-* [`Hooks`](./Hooks): Setup hooks.
+* [`systems`](./systems): System-specific dotfiles.
 
 * [`nixos`](./nixos): My NixOS config.
 
-* [`Other`](./Other): Other stuff, mostly old configs which I don't use
+* [`shell`](./shell): Shell configurations loaded on shell startup.
+
+* [`docs`](./docs): Documentation and setup instructions for various things.
+
+* [`dockers`](./dockers): Docker compose definitions, mostly for quickly 
+  spinning up images for testing.
+
+* [`other`](./other): Other stuff, mostly old configs which I don't use
   currently.
 
 * [`README.md`](./README.md): this file.
