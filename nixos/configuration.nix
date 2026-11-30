@@ -189,6 +189,8 @@
     # Just editor to build the system
     just
     just-lsp
+    # GNU Stow
+    stow
     # VPN
     proton-vpn
   ];
