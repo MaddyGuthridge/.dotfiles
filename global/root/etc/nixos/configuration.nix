@@ -10,18 +10,8 @@
 }:
 {
   imports = [
-    # Include the results of the hardware scan.
-    ./hardware-configuration.nix
-    # System, as defined in systems/current/system.nix
-    ./system.nix
-    # Include additional hardware settings
+    # System, as defined in systems/current/hardware/default.nix
     ./hardware
-    # Include environment configuration
-    ./environments
-    # Include activities
-    ./activities
-    # Mitigate dirtyfrag vulnerability
-    ./dirtyfrag.nix
   ];
 
   nixpkgs.config = {
@@ -142,20 +132,6 @@
     ];
   };
 
-  fonts = {
-    enableDefaultPackages = true;
-    fontDir.enable = true;
-    packages = with pkgs; [
-      comic-neue
-      comic-mono
-      hack-font
-      liberation_ttf
-      raleway
-      roboto
-      helvetica-neue-lt-std
-    ];
-  };
-
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -176,10 +152,8 @@
     jq
     tree
     ripgrep
-    wineWow64Packages.stableFull
     fastfetch
     hyfetch
-    gnome-power-manager
     trash-cli
     # Debugging tools
     dig
@@ -191,8 +165,6 @@
     # Just editor to build the system
     just
     just-lsp
-    # VPN
-    proton-vpn
   ];
 
   # Make AppImages runnable

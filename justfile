@@ -4,7 +4,7 @@ default:
     just --list
 
 copy-config:
-    sudo cp -r ./nixos/* /etc/nixos
+    ./setup.sh $(hostname)
 
 # Rebuild NixOS and switch to the new generation
 switch: copy-config

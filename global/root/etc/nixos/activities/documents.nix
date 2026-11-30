@@ -17,4 +17,20 @@
     ghostscript
     dict
   ];
+
+  # Fonts
+  fonts = {
+    enableDefaultPackages = true;
+    fontDir.enable = true;
+    packages = with pkgs; [
+      comic-neue
+      comic-mono
+      hack-font
+      liberation_ttf
+      raleway
+      roboto
+      helvetica-neue-lt-std
+    ];
+  };
+
 }

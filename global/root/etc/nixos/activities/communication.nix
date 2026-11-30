@@ -16,8 +16,15 @@ in
     zenBrowser.packages.${pkgs.stdenv.hostPlatform.system}.default
     # Arrpc implements Discord's RPC server
     arrpc
+    # VPN
+    proton-vpn
   ];
   systemd.packages = with pkgs; [
     arrpc
   ];
+
+  # KDE Connect (open firewall explicitly)
+  programs.kdeconnect = {
+    enable = true;
+  };
 }

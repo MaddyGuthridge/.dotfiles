@@ -17,10 +17,14 @@ usage () {
 }
 
 stow-it () {
-    sudo stow --no-folding -d global root -t /
-    sudo stow --no-folding -d systems/current root -t /
     stow --no-folding -d global home -t ~
     stow --no-folding -d systems/current home -t ~
+    if groups | grep wheel &> /dev/null; then
+        sudo stow --no-folding -d global root -t /
+        if [ -d systems/current/root ]; then
+            sudo stow --no-folding -d systems/current root -t /
+        fi
+    fi
 }
 
 main () {

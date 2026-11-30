@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   # Enable the GNOME Desktop Environment.
   services.desktopManager.gnome.enable = true;
@@ -26,6 +26,23 @@
     # Explicit gsconnect (avoid conflict with KDE)
     gnomeExtensions.gsconnect
   ];
+
+  # Keyring -- Gnome Keyring system-wide
+  services.gnome.gnome-keyring.enable = true;
+  xdg.portal = {
+    enable = true;
+    config.plasma = {
+      "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+    };
+  };
+  # GUI secrets manager
+  programs.seahorse.enable = true;
+
+  # We need to force an SSH program, otherwise Plasma and Gnome fight each other
+  programs.ssh.askPassword = lib.mkForce "${pkgs.openssh-askpass.out}/bin/ssh-askpass";
+  # Or if we want the KDE one:
+  # programs.ssh.askPassword = lib.mkForce "${pkgs.kdePackages.ksshaskpass.out}/bin/ksshaskpass";
+
 
   # Force Gnome default icon and cursor settings
   # Note: this doesn't work as KDE sets these values imperatively per-user.
