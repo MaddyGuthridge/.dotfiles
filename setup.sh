@@ -22,7 +22,7 @@ stow-it () {
 }
 
 main () {
-    ln -sfT systems/$1 systems/current
+    ln -sfT "$(pwd)/systems/$1" systems/current
     stow-it
 }
 

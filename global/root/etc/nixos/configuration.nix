@@ -12,6 +12,8 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    # System, as defined in systems/current/system.nix
+    ./system.nix
     # Include additional hardware settings
     ./hardware
     # Include environment configuration
