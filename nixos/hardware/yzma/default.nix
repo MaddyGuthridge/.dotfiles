@@ -43,7 +43,7 @@
     tbtools
     pciutils
     # Fortune
-    (pkgs.callPackage ./packages/fortune { })
+    (pkgs.callPackage ../../packages/fortune { })
   ];
 
   # GDM login screen
