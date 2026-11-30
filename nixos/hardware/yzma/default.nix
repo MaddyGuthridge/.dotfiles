@@ -1,32 +1,28 @@
 {
-  config,
-  lib,
   pkgs,
+  inputs,
   ...
 }:
-let
-  nixos-hardware = builtins.fetchGit { url = "https://github.com/NixOS/nixos-hardware.git"; };
-in
 {
   # Annoyingly, this import is always evaluated. There doesn't seem to be a good
   # way to conditionally enable hardware configs from the nixos-hardware repo.
   # https://github.com/NixOS/nixos-hardware/issues/885
   imports = [
-    "${nixos-hardware}/dell/xps/15-9500/nvidia"
+    inputs.nixos-hardware.nixosModules.dell-xps-15-9500-nvidia
     ./hardware-configuration.nix
     # Desktop environments
-    ./environments/gnome.nix
-    ./environments/cosmic.nix
+    ../../environments/gnome.nix
+    ../../environments/cosmic.nix
     # Activities
-    ./activities/desktop.nix
-    ./activities/programming
-    ./activities/teaching
-    ./activities/communication.nix
-    ./activities/documents.nix
-    ./activities/gaming.nix
-    ./activities/media.nix
-    ./activities/music.nix
-    ./activities/streaming.nix
+    ../../activities/desktop.nix
+    ../../activities/programming
+    ../../activities/teaching
+    ../../activities/communication.nix
+    ../../activities/documents.nix
+    ../../activities/gaming.nix
+    ../../activities/media.nix
+    ../../activities/music.nix
+    ../../activities/streaming.nix
   ];
 
   networking.hostName = "yzma"; # Define your hostname.

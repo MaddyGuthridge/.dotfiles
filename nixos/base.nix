@@ -1,25 +1,30 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
+# Base configuration.
+# Provides critical default settings.
 
 {
   config,
   pkgs,
   lib,
+  inputs,
   ...
 }:
 {
-  imports = [
-    # System, as defined in systems/current/hardware/default.nix
-    ./hardware
-  ];
-
   nixpkgs.config = {
+    allowUnfree = true; # Any existing config you have stays here
     packageOverrides = pkgs: {
-      unstable = import <nixos-unstable> {
+      unstable = import inputs.nixpkgs-unstable {
+        system = pkgs.stdenv.hostPlatform.system;
+        config = config.nixpkgs.config;
+      };
+      # You can add 25.11 the exact same way:
+      legacy2511 = import inputs.nixpkgs-2511 {
+        system = pkgs.stdenv.hostPlatform.system;
         config = config.nixpkgs.config;
       };
     };
+    permittedInsecurePackages = [
+      # Occasionally I need to pin old packages or they break
+    ];
   };
 
   nix.settings.experimental-features = [
@@ -132,13 +137,6 @@
     ];
   };
 
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-
-  nixpkgs.config.permittedInsecurePackages = [
-    # Occasionally I need to pin old packages or they break
-  ];
-
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
@@ -196,6 +194,7 @@
     enable = true;
     clean.enable = true;
     clean.extraArgs = "--keep-since 7d --keep 10";
+    flake = "/home/maddy/.dotfiles/nixos";
   };
 
   # GnuPG Agent
