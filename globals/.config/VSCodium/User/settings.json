@@ -112,6 +112,7 @@
     "workbench.editor.useModal": "off",
     // Disable AI slop
     "chat.disableAIFeatures": true,
+    "gitlab.duoChat.enabled": false,
     // Hide the remnants of the AI slop
     "workbench.secondarySideBar.defaultVisibility": "hidden",
     // Disable automatic updates
