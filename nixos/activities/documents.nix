@@ -7,7 +7,7 @@
 
   environment.systemPackages = with pkgs; [
     obsidian
-    libreoffice-qt6-fresh
+    libreoffice-qt-stable
     pinta
     gimp
     inkscape

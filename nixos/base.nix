@@ -126,7 +126,7 @@
       fontconfig
       freetype
       glibc.static
-      libsigcxx
+      # libsigcxx
       libx11
       libxext
       libxft
