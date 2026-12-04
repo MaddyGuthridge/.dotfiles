@@ -14,7 +14,7 @@
     gnomeExtensions.blur-my-shell
     gnomeExtensions.pip-on-top
     gnomeExtensions.hide-minimized
-    gnomeExtensions.lock-keys
+    gnomeExtensions.lock-keys-2
     gnomeExtensions.just-perfection
     gnomeExtensions.rounded-window-corners-reborn
     gnomeExtensions.panel-workspace-scroll
