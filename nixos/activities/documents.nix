@@ -14,6 +14,7 @@
     krita
     file-roller
     pandoc
+    censor
     ghostscript
     dict
   ];
