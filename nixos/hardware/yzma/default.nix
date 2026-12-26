@@ -15,6 +15,7 @@
     ../../environments/gnome.nix
     ../../environments/cosmic.nix
     # Activities
+    ../../activities/boot/systemdboot.nix
     ../../activities/desktop.nix
     ../../activities/programming
     ../../activities/teaching

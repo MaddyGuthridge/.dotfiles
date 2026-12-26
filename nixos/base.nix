@@ -32,13 +32,6 @@
     "flakes"
   ];
 
-  # Bootloader.
-  #boot.loader.systemd-boot = {
-  #  enable = true;
-  #  configurationLimit = 10;
-  #};
-  #boot.loader.efi.canTouchEfiVariables = true;
-
   # Plymouth boot animation
   boot.plymouth = {
     enable = true;
@@ -75,18 +68,6 @@
     LC_TELEPHONE = "en_AU.UTF-8";
     LC_TIME = "en_AU.UTF-8";
   };
-
-  # Enable the X11 windowing system.
-  # services.xserver.enable = true;
-
-  # Configure keymap in X11
-  # services.xserver.xkb = {
-  #   layout = "au";
-  #   variant = "";
-  # };
-
-  # Enable CUPS to print documents.
-  services.printing.enable = true;
 
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
