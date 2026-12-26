@@ -45,4 +45,7 @@ in
   #   # pkgs.gst_all_1.gst-plugins-ugly
   #   pkgs.gst_all_1.gst-libav
   # ];
+
+  # Make DSLR mountable
+  services.udev.packages = [ pkgs.libgphoto2 ];
 }
