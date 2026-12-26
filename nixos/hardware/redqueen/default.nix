@@ -10,6 +10,7 @@
     # Activities
     ../../activities/programming/core.nix
     ../../activities/programming/python.nix
+    ../../activities/programming/zsh.nix
   ];
 
   networking.hostName = "redqueen"; # Define your hostname.
