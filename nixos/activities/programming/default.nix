@@ -1,9 +1,11 @@
 { config, pkgs, ... }:
 {
   imports = [
+    ./core.nix
     ./c.nix
     ./containers.nix
     ./nix.nix
+    ./python.nix
     ./rust.nix
     ./rpi.nix
     ./zsh.nix
@@ -17,7 +19,6 @@
     # Git tools
     git-repo
     # Terminal emulators
-    ghostty
     unstable.ratty
     # Text editors
     unstable.vscode
@@ -26,7 +27,6 @@
     insomnia
     unstable.bruno
     # Programming languages
-    unstable.nushell
     unstable.typst
     nasm
     # Additional tools
@@ -34,7 +34,6 @@
     android-tools
     eyedropper
     share-preview
-    bat
     gh # GitHub CLI
     # Additional web browsers for testing
     ungoogled-chromium
@@ -51,12 +50,5 @@
   environment.variables = {
     PLAYWRIGHT_BROWSERS_PATH="${pkgs.unstable.playwright-driver.browsers}";
     PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS="true";
-  };
-
-  # Fix uv python ssl.SSLCertVerificationError
-  # https://discourse.nixos.org/t/71138
-  environment.etc.certfile = {
-    source = "/etc/ssl/certs/ca-bundle.crt";
-    target = "ssl/cert.pem";
   };
 }
