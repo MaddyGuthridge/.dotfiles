@@ -33,11 +33,11 @@
   ];
 
   # Bootloader.
-  boot.loader.systemd-boot = {
-    enable = true;
-    configurationLimit = 10;
-  };
-  boot.loader.efi.canTouchEfiVariables = true;
+  #boot.loader.systemd-boot = {
+  #  enable = true;
+  #  configurationLimit = 10;
+  #};
+  #boot.loader.efi.canTouchEfiVariables = true;
 
   # Plymouth boot animation
   boot.plymouth = {
@@ -77,13 +77,13 @@
   };
 
   # Enable the X11 windowing system.
-  services.xserver.enable = true;
+  # services.xserver.enable = true;
 
   # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "au";
-    variant = "";
-  };
+  # services.xserver.xkb = {
+  #   layout = "au";
+  #   variant = "";
+  # };
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
