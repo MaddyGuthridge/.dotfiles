@@ -11,3 +11,4 @@ services:
       # - /mnt/disk/.beszel:/extra-filesystems/sda1:ro
     environment:
       LISTEN: 45876
+    env_file: ".env"
