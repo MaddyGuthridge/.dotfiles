@@ -13,7 +13,7 @@
   environment.systemPackages = with pkgs; [
     # Software management
     unstable.mise
-    unstable.devenv
+    devenv
     # Git tools
     git-repo
     # Terminal emulators
