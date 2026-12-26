@@ -9,6 +9,7 @@
     ../../base.nix
     # Activities
     ../../activities/programming/core.nix
+    ../../activities/programming/containers.nix
     ../../activities/programming/python.nix
     ../../activities/programming/zsh.nix
   ];
