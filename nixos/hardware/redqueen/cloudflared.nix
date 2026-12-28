@@ -8,6 +8,7 @@
         ingress = {
           "redqueen.maddyguthridge.com" = "ssh://localhost:22";
         };
+        default = "http_status:404";
       };
     };
   };
