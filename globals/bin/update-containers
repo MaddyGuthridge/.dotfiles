@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+# Updates all running containers in ~/.dotfiles/containers
+# See the `README.md` there for info on how it works.
+
+
+import json
+import subprocess
+import tomllib
+from pathlib import Path
+from typing import Literal, TypedDict
+
+# Colourful logs
+INFO = "\033[35m\033[1m"
+RESET = "\033[0m"
+
+# How long should dead images be kept for?
+PRUNE_BEFORE = "72h"
+
+
+class DockerPsOutput(TypedDict):
+    State: Literal["running", "exited"]
+
+
+def reboot_image(dir: Path):
+    subprocess.run(
+        ("docker", "compose", "down"),
+        cwd=dir,
+        check=True,
+    )
+    subprocess.run(
+        ("docker", "compose", "up", "-d"),
+        cwd=dir,
+        check=True,
+    )
+
+
+def update_with_git(dir: Path):
+    repo_path = dir / "repo"
+    # Pull repo
+    subprocess.run(
+        ("git", "pull"),
+        cwd=repo_path,
+        check=True,
+    )
+    # Rebuild image
+    subprocess.run(
+        ("docker", "compose", "build"),
+        cwd=dir,
+        check=True,
+    )
+
+
+def update_from_registry(dir: Path):
+    subprocess.run(
+        ("docker", "compose", "pull"),
+        cwd=dir,
+        check=True,
+    )
+
+
+def update_dir(dir: Path):
+    with open(dir / "homelab.toml", "rb") as f:
+        data = tomllib.load(f)
+
+    update_strategy = data["update_strategy"]
+
+    match update_strategy:
+        case "git":
+            update_with_git(dir)
+        case "registry":
+            update_from_registry(dir)
+        case _:
+            raise ValueError(f"Unknown update strategy: {update_strategy}")
+
+
+def container_ps(dir: Path) -> list[DockerPsOutput]:
+    compose_ps = subprocess.run(
+        (
+            "docker",
+            "compose",
+            "-f",
+            dir / "docker-compose.yml",
+            "ps",
+            "--all",
+            "--format",
+            "json",
+        ),
+        check=True,
+        stdout=subprocess.PIPE,
+    )
+    output = compose_ps.stdout.strip()
+    if len(output) == 0:
+        return []
+
+    return [json.loads(p) for p in output.decode().splitlines()]
+
+
+def image_is_installed(image: str):
+    image_info = subprocess.run(
+        ("docker", "image", "inspect", image),
+        check=False,
+        stdout=subprocess.DEVNULL,
+    )
+    return image_info.returncode == 0
+
+
+def container_is_installed(dir: Path):
+    # We need a temporary .env file or it'll fail to load the config.
+    # Infuriating.
+    env_file = dir / ".env"
+    env_file_exists = env_file.exists()
+
+    if not env_file_exists:
+        env_file.touch()
+    compose_images = subprocess.run(
+        # Force no env file so it doesn't break if the .env file is missing
+        ("docker", "compose", "config", "--images"),
+        cwd=dir,
+        check=True,
+        stdout=subprocess.PIPE,
+    )
+    images = compose_images.stdout.strip().decode().splitlines()
+
+    # Clean up the env file
+    if not env_file_exists:
+        env_file.unlink()
+    return all(image_is_installed(image) for image in images)
+
+
+def container_is_running(dir: Path):
+    return any(ps["State"] == "running" for ps in container_ps(dir))
+
+
+def update_dirs(base: Path):
+    for dirent in base.iterdir():
+        if dirent.is_dir() and (dirent / "homelab.toml").is_file():
+            print(f"\n\n{INFO}Check: '{dirent}'...{RESET}")
+            if container_is_installed(dirent):
+                print(f"{INFO}Update: '{dirent}'...\n{RESET}")
+                update_dir(dirent)
+                if container_is_running(dirent):
+                    print(f"{INFO}Reboot: '{dirent}'...\n{RESET}")
+                    reboot_image(dirent)
+            else:
+                print("Not installed to this system")
+
+
+def prune_images():
+    print(f"\n\n{INFO}Prune old images...{RESET}")
+    subprocess.run(
+        ("docker", "image", "prune", "-af", "--filter", f"until={PRUNE_BEFORE}"),
+        check=True,
+    )
+
+
+if __name__ == "__main__":
+    update_dirs(Path.home() / ".dotfiles" / "containers")
+    prune_images()
