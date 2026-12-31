@@ -36,4 +36,14 @@
 
   # TTY by default
   systemd.defaultUnit = "multi-user.target";
+
+  network.firewall = {
+    enable = true;
+    allowedTCPPorts = [
+      # Minifolio
+      5020
+      # bnuuy.date
+      7891
+    ];
+  };
 }

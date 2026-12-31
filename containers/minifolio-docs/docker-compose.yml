@@ -1,0 +1,34 @@
+# Minifolio
+# Example docker-compose.yml
+#
+# Usage:
+# * The data directory will be set up inside `./data` on the host system
+# * The private_data directory will be set up inside `./private_data` on the
+#   host system.
+services:
+  minifolio:
+    # To build from the local repo, rather than the latest published version:
+    # Comment out this line
+    image: ghcr.io/maddyguthridge/minifolio
+    # And uncomment these lines
+    # build:
+    #   context: .
+    #   ssh:
+    #     - default
+
+    hostname: minifolio
+    restart: always
+    ports:
+      - 127.0.0.1:5021:5021/tcp
+    volumes:
+      - "./data:/data:rw"
+      - "./private_data:/private_data:rw"
+
+    environment:
+      DATA_REPO_PATH: "/data"
+      PRIVATE_DATA_PATH: "/private_data"
+      HOST: 0.0.0.0
+      PORT: 5021
+      # Request body has max size of 10 MB. Adjust as needed
+      # https://svelte.dev/docs/kit/adapter-node#Environment-variables-BODY_SIZE_LIMIT
+      BODY_SIZE_LIMIT: 10M
