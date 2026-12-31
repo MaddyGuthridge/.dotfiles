@@ -13,9 +13,6 @@
     ../../activities/programming/containers.nix
     ../../activities/programming/python.nix
     ../../activities/programming/zsh.nix
-
-    # Cloudflare tunnel
-    ./cloudflared.nix
   ];
 
   networking.hostName = "redqueen"; # Define your hostname.
@@ -26,6 +23,15 @@
     settings = {
       PasswordAuthentication = true;
     };
+  };
+
+  # Cloudflared
+  services.cloudflared = {
+    enable = true;
+    tunnels = (
+      (import ../../activities/homelab/redqueen.nix)
+      // (import ../../activities/homelab/replication.nix)
+    );
   };
 
   # TTY by default
