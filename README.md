@@ -66,8 +66,7 @@ nh os rollback
 
 * [`docs`](./docs): Documentation and setup instructions for various things.
 
-* [`dockers`](./dockers): Docker compose definitions, mostly for quickly 
-  spinning up images for testing.
+* [`containers`](./containers): Docker compose definitions, used by my homelab.
 
 * [`other`](./other): Other stuff, mostly old configs which I don't use
   currently.
