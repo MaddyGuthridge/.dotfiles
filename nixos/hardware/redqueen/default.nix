@@ -37,7 +37,7 @@
   # TTY by default
   systemd.defaultUnit = "multi-user.target";
 
-  network.firewall = {
+  networking.firewall = {
     enable = true;
     allowedTCPPorts = [
       # Minifolio
