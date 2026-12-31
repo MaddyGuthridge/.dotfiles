@@ -42,6 +42,7 @@
     allowedTCPPorts = [
       # Minifolio
       5020
+      5021
       # bnuuy.date
       7891
     ];

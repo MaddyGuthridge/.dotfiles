@@ -19,7 +19,7 @@ services:
     hostname: minifolio
     restart: always
     ports:
-      - 127.0.0.1:5021:5021/tcp
+      - 0.0.0.0:5021:5021/tcp
     volumes:
       - "./data:/data:rw"
       - "./private_data:/private_data:rw"

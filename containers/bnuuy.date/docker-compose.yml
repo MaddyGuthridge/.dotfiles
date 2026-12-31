@@ -8,4 +8,4 @@ services:
     hostname: bnuuy-time
     restart: unless-stopped
     ports:
-      - 127.0.0.1:7891:8000/tcp
+      - 0.0.0.0:7891:8000/tcp
