@@ -25,6 +25,8 @@
     enable = true;
 
     # optional Nvidia hardware acceleration
+    # Annoyingly, this causes it to compile from source, since it is not cached,
+    # even in the nixos-cuda cache. Hopefully that will be fixed in 27.05.
     package = (
       pkgs.obs-studio.override {
         cudaSupport = true;
