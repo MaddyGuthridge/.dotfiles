@@ -4,9 +4,6 @@
   ...
 }:
 {
-  # Annoyingly, this import is always evaluated. There doesn't seem to be a good
-  # way to conditionally enable hardware configs from the nixos-hardware repo.
-  # https://github.com/NixOS/nixos-hardware/issues/885
   imports = [
     inputs.nixos-hardware.nixosModules.dell-xps-15-9500-nvidia
     ./hardware-configuration.nix

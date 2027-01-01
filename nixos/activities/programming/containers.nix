@@ -2,15 +2,14 @@
 {
   virtualisation.docker = {
     enable = true;
-    # TODO: Is this broken? Docker seems to auto-start?
     enableOnBoot = true;
   };
-  # Part of the docker group. Since docker is not on by default, it'll still
-  # require root to start the service. After that I can run docker commands
-  # rootless.
+  # This is technically unsafe, since being in the docker group technically
+  # makes you root. Scary! I need to find a way to have Docker enabled but have
+  # its systemd service stopped and require root to start it or something.
   users.users.maddy.extraGroups = [ "docker" ];
 
-  environment.systemPackages = [ 
+  environment.systemPackages = [
     (pkgs.writeShellScriptBin "gocker" "exec -a $0 ${pkgs.docker}/bin/docker $@")
   ];
 }
