@@ -10,7 +10,7 @@
 }:
 {
   nixpkgs.config = {
-    allowUnfree = true; # Any existing config you have stays here
+    allowUnfree = true;
     packageOverrides = pkgs: {
       unstable = import inputs.nixpkgs-unstable {
         system = pkgs.stdenv.hostPlatform.system;
@@ -26,6 +26,17 @@
       # Occasionally I need to pin old packages or they break
     ];
   };
+
+  # Turn Helvetica Neue into Liberation Sans.
+  # Since Helvetica Neue is proprietary, it needs to be fetched from random
+  # other websites, which really enjoy blocking NixOS. To save the trouble, it
+  # is best to just force an open-source option instead.
+  # https://github.com/NixOS/nixpkgs/issues/359366
+  nixpkgs.overlays = [
+    (final: prev: {
+      helvetica-neue-lt-std = prev.liberation_ttf;
+    })
+  ];
 
   nix.settings.experimental-features = [
     "nix-command"
