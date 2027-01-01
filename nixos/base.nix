@@ -27,6 +27,16 @@
     ];
   };
 
+  # Add the CUDA cache so I can use OBS
+  nix.settings = {
+    extra-substituters = [
+      "https://cache.nixos-cuda.org"
+    ];
+    extra-trusted-public-keys = [
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+    ];
+  };
+
   # Turn Helvetica Neue into Liberation Sans.
   # Since Helvetica Neue is proprietary, it needs to be fetched from random
   # other websites, which really enjoy blocking NixOS. To save the trouble, it
