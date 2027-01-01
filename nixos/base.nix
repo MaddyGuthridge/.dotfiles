@@ -58,10 +58,11 @@
     enable = true;
   };
 
-  # Pinned to 6.18 for now, since nvidia drivers are borked and do not compile.
-  # https://github.com/NixOS/nixpkgs/issues/554125
-  # boot.kernelPackages = pkgs.linuxPackages_latest;
-  boot.kernelPackages = pkgs.linuxPackages_6_18;
+  # Occasionally, NVIDIA drivers get borked with new kernel versions. If that
+  # happens, I may need to swap out for the latest working LTS, which can be
+  # determined using https://endoflife.date/linux
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # boot.kernelPackages = pkgs.linuxPackages_7_3;
 
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
