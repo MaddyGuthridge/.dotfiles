@@ -4,7 +4,7 @@
   hardware.graphics.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
-    # Ping to supported drivers
+    # Pin to supported driver version. The GPU is ancient.
     branch = "legacy_580";
     modesetting.enable = true;
     open = false;

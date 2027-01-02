@@ -31,8 +31,8 @@
   services.cloudflared = {
     enable = true;
     tunnels = (
-      (import ../../activities/homelab/redqueen.nix)
-      // (import ../../activities/homelab/replication.nix)
+      (import ../../activities/server/cloudflared/redqueen.nix)
+      // (import ../../activities/server/cloudflared/replication.nix)
     );
   };
 
