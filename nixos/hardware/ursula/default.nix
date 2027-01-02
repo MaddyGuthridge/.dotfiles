@@ -7,6 +7,7 @@
     inputs.nixos-hardware.nixosModules.raspberry-pi-4
     ./hardware-configuration.nix
     ../../base.nix
+    ../../boot/systemdboot.nix
 
     # Activities
     ../../activities/backups.nix

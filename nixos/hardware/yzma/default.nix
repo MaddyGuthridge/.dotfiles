@@ -8,11 +8,11 @@
     inputs.nixos-hardware.nixosModules.dell-xps-15-9500-nvidia
     ./hardware-configuration.nix
     ../../base.nix
+    ../../boot/systemdboot.nix
     # Desktop environments
     ../../environments/gnome.nix
     ../../environments/cosmic.nix
     # Activities
-    ../../activities/boot/systemdboot.nix
     ../../activities/desktop.nix
     ../../activities/backups.nix
     ../../activities/programming
