@@ -8,7 +8,7 @@
     # TOKEN (the token generated for this instance)
     environmentFile = "/var/lib/beszel-agent/agent.env";
     environment = {
-      HUB_URL = "http://beszel.maddyguthridge.com";
+      HUB_URL = "https://beszel.maddyguthridge.com";
     };
   };
 }
