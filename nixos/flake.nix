@@ -25,6 +25,11 @@
         specialArgs = { inherit inputs; };
         modules = [ ./hardware/yzma ];
       };
+      ursula = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [ ./hardware/ursula ];
+      };
       redqueen = nixpkgs.lib.nixosSystem {
         system = "aarch64-linux";
         specialArgs = { inherit inputs; };
