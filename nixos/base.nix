@@ -167,6 +167,8 @@ in
     resources
     usbutils
     lsof
+    btop
+    dmidecode
     # Just editor to build the system
     just
     just-lsp

@@ -9,6 +9,7 @@
     ../../base.nix
 
     # Activities
+    ../../activities/server/ssh.nix
     ../../activities/backups.nix
     ../../activities/programming/core.nix
     ../../activities/programming/containers.nix

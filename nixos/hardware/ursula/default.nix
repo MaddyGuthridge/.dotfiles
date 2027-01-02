@@ -4,11 +4,17 @@
 }:
 {
   imports = [
+    inputs.nixos-hardware.nixosModules.common-cpu-intel
+    inputs.nixos-hardware.nixosModules.common-pc-ssd
     ./hardware-configuration.nix
+    ./network.nix
+    ./nvidia.nix
     ../../base.nix
     ../../boot/systemdboot.nix
 
     # Activities
+    ../../activities/server/ssh.nix
+    ../../activities/server/lidswitch.nix
     ../../activities/backups.nix
     ../../activities/programming/core.nix
     ../../activities/programming/containers.nix
@@ -18,20 +24,12 @@
 
   networking.hostName = "ursula"; # Define your hostname.
 
-  services.openssh = {
-    enable = true;
-    openFirewall = true;
-    settings = {
-      PasswordAuthentication = true;
-    };
-  };
-
   # Cloudflared
   services.cloudflared = {
     enable = true;
     tunnels = (
-      (import ../../activities/homelab/ursula.nix)
-      // (import ../../activities/homelab/replication.nix)
+      (import ../../activities/server/cloudflared/ursula.nix)
+      // (import ../../activities/server/cloudflared/replication.nix)
     );
   };
 
