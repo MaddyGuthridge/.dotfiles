@@ -11,8 +11,13 @@
     ./network.nix
     ./nvidia.nix
     ../../base.nix
-    ../../boot/systemdboot.nix
     ../../boot/kernel/lts.nix
+    # We need to use lanzaboote to get secure boot working properly. This is
+    # because Ursula does not have a battery, so loses her BIOS settings any
+    # time power is lost, causing secure boot to be re-enabled. Fortunately,
+    # secure boot keys are not lost, so self-signing NixOS's boot entries is
+    # perfectly acceptable, hence Lanzaboote.
+    ../../boot/lanzaboote.nix
 
     # Activities
     ../../activities/server/ssh.nix

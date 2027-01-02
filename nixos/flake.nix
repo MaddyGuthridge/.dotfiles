@@ -7,6 +7,13 @@
     # Hardware
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
+    # Secure boot
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      # Optional but recommended to limit the size of your system closure.
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Other packages
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
