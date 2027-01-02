@@ -9,6 +9,7 @@
     ./hardware-configuration.nix
     ../../base.nix
     ../../boot/systemdboot.nix
+    ../../boot/kernel/latest.nix
     # Desktop environments
     ../../environments/gnome.nix
     ../../environments/cosmic.nix

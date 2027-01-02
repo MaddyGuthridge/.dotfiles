@@ -11,6 +11,7 @@
     ./nvidia.nix
     ../../base.nix
     ../../boot/systemdboot.nix
+    ../../boot/kernel/lts.nix
 
     # Activities
     ../../activities/server/ssh.nix

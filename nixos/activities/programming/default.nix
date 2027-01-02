@@ -40,6 +40,8 @@ in
     eyedropper
     share-preview
     gh # GitHub CLI
+    just
+    just-lsp
     # Additional web browsers for testing
     ungoogled-chromium
     # Ladybird currently does not build on 26.05

@@ -55,17 +55,6 @@ in
     "flakes"
   ];
 
-  # Plymouth boot animation
-  boot.plymouth = {
-    enable = true;
-  };
-
-  # Occasionally, NVIDIA drivers get borked with new kernel versions. If that
-  # happens, I may need to swap out for the latest working LTS, which can be
-  # determined using https://endoflife.date/linux
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-  # boot.kernelPackages = pkgs.linuxPackages_7_3;
-
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -164,14 +153,10 @@ in
     dig
     file
     iperf
-    resources
     usbutils
     lsof
     btop
     dmidecode
-    # Just editor to build the system
-    just
-    just-lsp
   ];
 
   # Make AppImages runnable

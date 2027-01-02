@@ -4,6 +4,7 @@
   environment.systemPackages = with pkgs; [
     wineWow64Packages.stableFull
     gnome-power-manager
+    resources
   ];
 
   # Enable the X11 windowing system.
@@ -17,4 +18,9 @@
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
+
+  # Plymouth boot animation
+  boot.plymouth = {
+    enable = true;
+  };
 }
