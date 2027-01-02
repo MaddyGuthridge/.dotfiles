@@ -5,20 +5,12 @@ services:
     image: jellyfin/jellyfin
     container_name: jellyfin
     network_mode: 'host'
-    # render group for Intel QSV
+    # Intel QSV
     # https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration/intel#configure-with-linux-virtualization
     group_add:
       - '303'
-    # Nvidia runtime for NVENC
-    # https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration/nvidia#configure-with-linux-virtualization
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: cdi
-              device_ids:
-                - https://nvidia.com
-              capabilities: [gpu]
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
     # user: uid:gid
     ports:
       - 8096:8096/tcp
