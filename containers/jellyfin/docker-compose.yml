@@ -11,13 +11,13 @@ services:
       - '303'
     # Nvidia runtime for NVENC
     # https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration/nvidia#configure-with-linux-virtualization
-    runtime: nvidia
     deploy:
       resources:
         reservations:
           devices:
-            - driver: nvidia
-              count: all
+            - driver: cdi
+              device_ids:
+                - https://nvidia.com
               capabilities: [gpu]
     # user: uid:gid
     ports:
