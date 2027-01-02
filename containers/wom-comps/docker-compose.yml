@@ -1,7 +1,7 @@
 services:
   create-comps-cron:
     build:
-      context: .
+      context: repo
       dockerfile: Dockerfile
     restart: unless-stopped
     env_file:
