@@ -154,6 +154,7 @@ in
     file
     iperf
     usbutils
+    pciutils
     lsof
     btop
     dmidecode
