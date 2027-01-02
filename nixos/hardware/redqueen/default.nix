@@ -6,6 +6,7 @@
   imports = [
     inputs.nixos-hardware.nixosModules.raspberry-pi-4
     ./hardware-configuration.nix
+    ./fstab.nix
     ../../base.nix
     ../../boot/kernel/latest.nix
 

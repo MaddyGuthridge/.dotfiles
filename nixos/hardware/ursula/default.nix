@@ -7,6 +7,7 @@
     inputs.nixos-hardware.nixosModules.common-cpu-intel
     inputs.nixos-hardware.nixosModules.common-pc-ssd
     ./hardware-configuration.nix
+    ./fstab.nix
     ./network.nix
     ./nvidia.nix
     ../../base.nix
