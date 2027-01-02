@@ -1,5 +1,6 @@
 {
   inputs,
+  pkgs,
   ...
 }:
 {
@@ -61,4 +62,8 @@
       8090
     ];
   };
+
+  environment.systemPackages = with pkgs; [
+    intel-gpu-tools
+  ];
 }

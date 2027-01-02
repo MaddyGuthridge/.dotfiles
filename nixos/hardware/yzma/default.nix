@@ -39,10 +39,7 @@
   hardware.logitech.wireless.enable = true;
   environment.systemPackages = with pkgs; [
     solaar
-    # Tools for debugging docking issues
-    tbtools
-    pciutils
-    # Fortune
+    intel-gpu-tools
     (pkgs.callPackage ../../packages/fortune { })
   ];
 
