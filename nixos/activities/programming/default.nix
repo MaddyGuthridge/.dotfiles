@@ -1,4 +1,7 @@
 { config, pkgs, ... }:
+let
+  zeditor = pkgs.unstable.zed-editor;
+in
 {
   imports = [
     ./core.nix
@@ -9,7 +12,6 @@
     ./rust.nix
     ./rpi.nix
     ./zsh.nix
-    ./zed.nix
     ./vm.nix
   ];
   environment.systemPackages = with pkgs; [
@@ -23,6 +25,9 @@
     # Text editors
     unstable.vscode
     unstable.vscodium
+    # zed is zeditor
+    zeditor
+    (pkgs.writeShellScriptBin "zed" "exec -a $0 ${zeditor}/bin/zeditor $@")
     # API clients
     insomnia
     unstable.bruno

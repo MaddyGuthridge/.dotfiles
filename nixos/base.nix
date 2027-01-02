@@ -8,23 +8,35 @@
   inputs,
   ...
 }:
+let
+  # Package overlays
+  pkgsOverlays = [
+    (import ./overlays/helvetica-neue.nix)
+    (import ./overlays/zed)
+  ];
+in
 {
-  nixpkgs.config = {
-    allowUnfree = true;
-    packageOverrides = pkgs: {
-      unstable = import inputs.nixpkgs-unstable {
-        system = pkgs.stdenv.hostPlatform.system;
-        config = config.nixpkgs.config;
+  nixpkgs = {
+    config = {
+      allowUnfree = true;
+      packageOverrides = pkgs: {
+        unstable = import inputs.nixpkgs-unstable {
+          system = pkgs.stdenv.hostPlatform.system;
+          config = config.nixpkgs.config;
+          overlays = pkgsOverlays;
+        };
+        # You can add 25.11 the exact same way:
+        legacy2511 = import inputs.nixpkgs-2511 {
+          system = pkgs.stdenv.hostPlatform.system;
+          config = config.nixpkgs.config;
+          overlays = pkgsOverlays;
+        };
       };
-      # You can add 25.11 the exact same way:
-      legacy2511 = import inputs.nixpkgs-2511 {
-        system = pkgs.stdenv.hostPlatform.system;
-        config = config.nixpkgs.config;
-      };
+      permittedInsecurePackages = [
+        # Occasionally I need to pin old packages or they break
+      ];
     };
-    permittedInsecurePackages = [
-      # Occasionally I need to pin old packages or they break
-    ];
+    overlays = pkgsOverlays;
   };
 
   # Add the CUDA cache so I can use OBS
@@ -36,17 +48,6 @@
       "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
     ];
   };
-
-  # Turn Helvetica Neue into Liberation Sans.
-  # Since Helvetica Neue is proprietary, it needs to be fetched from random
-  # other websites, which really enjoy blocking NixOS. To save the trouble, it
-  # is best to just force an open-source option instead.
-  # https://github.com/NixOS/nixpkgs/issues/359366
-  nixpkgs.overlays = [
-    (final: prev: {
-      helvetica-neue-lt-std = prev.liberation_ttf;
-    })
-  ];
 
   nix.settings.experimental-features = [
     "nix-command"
