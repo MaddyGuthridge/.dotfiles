@@ -12,17 +12,17 @@
       options = ["nofail"];
     };
     "/mnt/maddyflix-1" = {
-      device = "/dev/disk/by-uuid/143aff1d-5ce9-4a7d-9b49-56558043cc8f";
+      device = "/dev/disk/by-uuid/99ecce77-8528-4fe7-bb67-841a0af55a65";
       fsType = "auto";
       options = ["nofail"];
     };
     "/mnt/maddyflix-2" = {
-      device = "/dev/disk/by-uuid/0f434cfc-95e8-4749-abcf-52f1a9ab39a9";
+      device = "/dev/disk/by-uuid/66db9210-6e41-4833-bd35-f46f0ec5e6af";
       fsType = "auto";
       options = ["nofail"];
     };
     "/mnt/maddyflix-3" = {
-      device = "/dev/disk/by-uuid/2a647e4a-b04f-4431-a278-fae11a84b250";
+      device = "/dev/disk/by-uuid/10050411-6d13-40c1-9725-e29a36c8fe4c";
       fsType = "auto";
       options = ["nofail"];
     };
