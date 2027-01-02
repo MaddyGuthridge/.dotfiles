@@ -14,6 +14,7 @@
     # Activities
     ../../activities/boot/systemdboot.nix
     ../../activities/desktop.nix
+    ../../activities/backups.nix
     ../../activities/programming
     ../../activities/teaching
     ../../activities/communication.nix

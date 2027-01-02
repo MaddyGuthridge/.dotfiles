@@ -9,6 +9,7 @@
     ../../base.nix
 
     # Activities
+    ../../activities/backups.nix
     ../../activities/programming/core.nix
     ../../activities/programming/containers.nix
     ../../activities/programming/python.nix
