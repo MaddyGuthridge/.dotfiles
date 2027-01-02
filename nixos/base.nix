@@ -13,6 +13,7 @@ let
   pkgsOverlays = [
     (import ./overlays/helvetica-neue.nix)
     (import ./overlays/zed)
+    (import ./overlays/zen { inherit inputs; })
   ];
 in
 {

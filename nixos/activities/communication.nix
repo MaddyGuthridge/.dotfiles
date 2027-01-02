@@ -24,7 +24,7 @@
     zoom-us
     signal-desktop
     nextcloud-client
-    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+    zen-browser
     # Arrpc implements Discord's RPC server
     arrpc
     # VPN

@@ -1,4 +1,4 @@
-# Pride version of Zed icons
+# Pride version of Zed editor
 final: prev: {
   zed-editor = prev.symlinkJoin {
     name = "${prev.zed-editor.name}-pride";
