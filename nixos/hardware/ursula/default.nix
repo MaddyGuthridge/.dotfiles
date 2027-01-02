@@ -17,6 +17,7 @@
     # Activities
     ../../activities/server/ssh.nix
     ../../activities/server/lidswitch.nix
+    ../../activities/server/beszel.nix
     ../../activities/backups.nix
     ../../activities/programming/core.nix
     ../../activities/programming/containers.nix
@@ -51,6 +52,8 @@
       # Jellyfin
       8096
       5030
+      # Beszel
+      8090
     ];
   };
 }
